@@ -1,7 +1,7 @@
 # Hermes Agent v0.22.4 RISC-V 部署指南
 
 > **目标**：在 em20-dk (riscv64) 板子上部署 Hermes Agent  
-> **验证**：2026-11-02 · em20-dk · GitLab `agents/hermes-tps` commit `dfc6f98b`（8G 内存机型）  
+> **验证**：2026-11-02 · em20-dk · GitHub `liyunxi1992/hermes-tps` commit `dfc6f98b`（8G 内存机型）  
 > **验证**：2026-11-26 · em20-dk · **2G 内存机型** · commit `aa9c6b79`（DT 内存节点限制，见「[2G 内存机型适配](#2g-内存机型适配2026-11-26-实测)」）  
 > **状态**：✅ 部署成功，Gateway 稳定运行（8G / 2G 两种机型均验证通过）
 
@@ -202,20 +202,26 @@ uv python install 3.14
 
 ## Step 5 — 拉取代码
 
-**SSH 方式**（推荐，需先配置 SSH key）：
+**HTTPS 方式**（推荐，仓库公开，无需配置凭证）：
 
 ```bash
 cd ~
-git clone --depth 1 ssh://git@gitlab.intchains.in:9002/agents/hermes-tps.git Hermes-agent-v0.22.40test
+git clone --depth 1 https://github.com/liyunxi1992/hermes-tps.git Hermes-agent-v0.22.40test
 cd Hermes-agent-v0.22.40test
 ```
 
-**SSH key 配置**（首次需要）：
+**SSH 方式**（需先配置下方的 SSH key）：
+
+```bash
+git clone --depth 1 git@github.com:liyunxi1992/hermes-tps.git Hermes-agent-v0.22.40test
+```
+
+**SSH key 配置**（仅 SSH 方式需要）：
 
 ```bash
 ssh-keygen -t ed25519 -C "your.name@intchains.cn"
 cat ~/.ssh/id_ed25519.pub
-# 复制公钥到 GitLab → Preferences → SSH Keys
+# 复制公钥到 GitHub → Settings → SSH and GPG keys → New SSH key
 ```
 
 **验证**：
